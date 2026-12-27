@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- csp -->
+<meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+<meta name="mrbd-web-app-capable" content="yes">
+<meta name="application-name" content="Chatbot">
+<meta name="description" content="Ask questions on your glasses, answered by Claude with your own API key.">
+<title>Chatbot</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<main id="pair" class="screen" hidden>
+  <h1>Connect your Claude key</h1>
+  <p>On your phone, open</p>
+  <p id="pair-address"></p>
+  <p>and enter this code:</p>
+  <p id="pair-code"></p>
+  <p id="pair-status" role="status"></p>
+  <button id="new-code" class="control">New code</button>
+</main>
+
+<main id="home" class="screen" hidden>
+  <div class="row two title">
+    <h1>Chatbot</h1>
+    <button id="open-settings" class="control">Settings</button>
+  </div>
+  <input id="home-input" class="control ask" type="text" autocomplete="off" placeholder="Ask anything" aria-label="Ask anything">
+  <button id="resume" class="control" hidden>Continue last chat</button>
+  <div class="row two">
+    <!-- A text field, because only a pinch on one opens the glasses' dictation. -->
+    <input id="talk-input" class="control" type="text" autocomplete="off" placeholder="Talk" aria-label="Talk">
+    <button id="open-camera" class="control">What I see</button>
+  </div>
+  <div class="row two">
+    <button class="control" data-ask="Tell me one surprising, well-established fact about {topic}.">Surprise me</button>
+    <button class="control" data-ask="Ask me one general knowledge question about {topic}, then wait for my answer.">Quiz me</button>
+  </div>
+</main>
+
+<main id="settings" class="screen" hidden>
+  <h1>Settings</h1>
+  <p id="key-note"></p>
+  <button id="settings-back" class="control">Back</button>
+  <button id="change-key" class="control">Use a different key</button>
+  <button id="forget" class="control">Remove key and chats</button>
+  <p class="small">Answers come from Claude and can be wrong. Not made by Anthropic or Meta.</p>
+</main>
+
+<main id="camera" class="screen" hidden>
+  <div id="stage">
+    <video id="video" autoplay muted playsinline></video>
+    <canvas id="photo" hidden></canvas>
+  </div>
+  <p id="camera-status" role="status"></p>
+  <div id="live-row" class="row two">
+    <button id="shoot" class="control">Take photo</button>
+    <button id="cancel" class="control">Cancel</button>
+  </div>
+  <div id="taken-row" class="row" hidden>
+    <input id="camera-input" class="control ask" type="text" autocomplete="off" placeholder="Ask" aria-label="Ask about this photo">
+    <button id="describe" class="control">What is it?</button>
+    <button id="retake" class="control">Retake</button>
+  </div>
+</main>
+
+<main id="chat" class="screen" hidden>
+  <p id="question"></p>
+  <div id="window"><div id="answer" aria-live="polite"></div></div>
+  <p id="status" role="status"></p>
+  <div class="row">
+    <input id="chat-input" class="control ask" type="text" autocomplete="off" placeholder="Reply" aria-label="Reply">
+    <button id="speak" class="control">Read aloud</button>
+    <button id="new" class="control">New chat</button>
+  </div>
+</main>
+</body>
+</html>

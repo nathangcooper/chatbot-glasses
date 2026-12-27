@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- csp -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot privacy</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<main>
+<h1>Privacy</h1>
+<p>Last updated 27 December 2026.</p>
+
+<h2>Your questions and photos</h2>
+<p>Your glasses send these straight to Anthropic, which makes Claude, using your own API key. They don't pass through our servers, and we can't see them. Anthropic handles them under your agreement with them and its <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>.</p>
+<p>Claude searches the web when a question needs it. Anthropic runs the search, which may involve its search providers. Every question goes with your time zone and local time, so that answers about "today" are right.</p>
+<p>Speech is turned into text, and answers are read aloud, by the glasses themselves. Meta's own terms cover that.</p>
+
+<h2>Your API key</h2>
+<p>Your phone checks the key with Anthropic, encrypts it for your glasses, and passes the encrypted copy through our setup server. That copy is held in memory only until your glasses collect it, or for ten minutes at most. The app doesn't give that server the means to decrypt it.</p>
+
+<h2>What stays on your glasses</h2>
+<p>Your API key, the last few messages of your latest chat, and which quiz topics you've had. Photos aren't stored. Anyone using your glasses could use the key. To erase it all, choose Settings, then Remove key and chats. If you lose your glasses, delete the key in the Claude Console.</p>
+
+<h2>What our servers keep</h2>
+<p>There are no accounts, cookies, adverts or tracking. The setup server holds your IP address with your code, for ten minutes at most, to stop one person flooding it. Our hosting providers, GitHub for the app and Render for setup, may keep ordinary connection logs, such as IP addresses.</p>
+<!-- contact -->
+</main>
+<footer><p><a href="/setup">Set up Chatbot</a></p></footer>
+</body>
+</html>

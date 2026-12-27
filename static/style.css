@@ -1,0 +1,34 @@
+/* Black is see-through on the lens, so only text and controls are drawn. */
+:root { --text: #f4f6f8; --dim: #aeb8c2; --accent: #7cc4ff; --panel: #1b2229; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #000; }
+body { width: 600px; height: 600px; overflow: hidden; background: #000; color: var(--text);
+  font: 26px/36px system-ui, sans-serif; }
+.screen { width: 600px; height: 600px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+[hidden] { display: none !important; }
+h1 { font-size: 34px; line-height: 44px; font-weight: 600; }
+.control { width: 100%; min-height: 88px; padding: 0 24px; border: 3px solid transparent; border-radius: 20px;
+  background: var(--panel); color: var(--text); font: inherit; text-align: left; }
+.control::placeholder { color: var(--dim); opacity: 1; }
+.control:focus { outline: none; border-color: var(--accent); }
+#key-note, .small, #pair-status, #question, #status { color: var(--dim); font-size: 22px; line-height: 30px; }
+#question { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+/* Ten whole lines, so a page never cuts a line in half. */
+#window { height: 360px; overflow: hidden; flex: none; }
+#answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+#answer.error { color: var(--accent); }
+#status { height: 30px; flex: none; }
+.row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.row .control { padding: 0 12px; text-align: center; font-size: 24px; }
+#talk-input::placeholder { color: var(--text); }
+.row.two { grid-template-columns: 1fr 1fr; }
+#chat, #camera { gap: 12px; }
+#stage { height: 402px; flex: none; display: flex; justify-content: center; }
+#video, #photo { max-width: 100%; height: 100%; object-fit: contain; border-radius: 20px; }
+#camera-status { color: var(--dim); font-size: 22px; line-height: 30px; height: 30px; flex: none; }
+.title { align-items: center; }
+#pair { gap: 12px; }
+#pair-address { color: var(--accent); overflow-wrap: anywhere; }
+#pair-code { height: 88px; font-size: 72px; line-height: 88px; font-weight: 600; letter-spacing: 6px; }
+#pair-status { min-height: 30px; }
+#new-code { margin-top: auto; }

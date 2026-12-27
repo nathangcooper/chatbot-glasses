@@ -1,0 +1,21 @@
+# The setup service only. GitHub Pages serves the app itself.
+services:
+  - type: web
+    name: chatbot-glasses-setup
+    runtime: node
+    # Free sleeps after 15 idle minutes, so the first setup after that takes about a minute.
+    # Run one instance only: pairing codes are in memory.
+    plan: free
+    # Can't be changed later. Also: oregon, ohio, virginia, singapore.
+    region: frankfurt
+    buildCommand: echo "Nothing to build"
+    startCommand: npm start
+    healthCheckPath: /
+    # A restart drops codes people are waiting on, so ignore changes to the app.
+    buildFilter:
+      paths: [server.js, package.json, render.yaml]
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SITE
+        value: https://chatbot.riverinvest.co.uk

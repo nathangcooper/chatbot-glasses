@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- csp -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Chatbot</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/page.css">
+<script type="module" src="/setup.js"></script>
+</head>
+<body>
+<main>
+<h1>Set up Chatbot</h1>
+<p>Ask questions, talk, and ask about what you see on Meta Ray-Ban Display glasses. Claude answers, searching the web when it needs to, using your own API key.</p>
+
+<h2>1. Add Chatbot to your glasses</h2>
+<p>Already there? Skip to step 2. Otherwise, on the phone paired with your glasses, tap this:</p>
+<a id="install" class="button">Add to glasses</a>
+<p>Nothing happens? In the Meta AI app, open App Settings, Apps, Web Apps, then Connect Web App, and enter this site's address without <code>/setup</code>.</p>
+
+<h2>2. Get a Claude API key</h2>
+<p>Create one in the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>. This is a separate account from the Claude app, and you pay Anthropic for what you use. A short question costs roughly a fifth of a US cent, or one to three cents if Claude searches the web. Photos and long chats cost more.</p>
+<p>Make a key just for Chatbot and set a monthly spending limit in the Console, so you can switch it off without affecting anything else.</p>
+
+<h2>3. Connect it</h2>
+<p>Open Chatbot on your glasses and enter the code it shows.</p>
+<form id="form">
+<label for="pair-code">Code on your glasses</label>
+<input id="pair-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+<label for="api-key">Claude API key</label>
+<input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" required>
+<button id="send">Connect</button>
+<p id="result" role="status"></p>
+</form>
+<p>Your key is encrypted on this phone for your glasses, and stored on the glasses. It isn't kept on this phone or on our server.</p>
+</main>
+<footer>
+<p><a href="/privacy">Privacy</a>. Answers can be wrong, so check anything important. Chatbot is independent and isn't made or endorsed by Anthropic or Meta.</p>
+</footer>
+</body>
+</html>
