@@ -48,6 +48,7 @@ function show(name, focusId) {
   for (const s of screens) $(s).hidden = s !== name;
   $("resume").hidden = messages.length === 0;
   if (name === "home") talk = false;
+  dropDraft();
   focus($(focusId ?? `${name}-input`));
 }
 function focus(el) {
@@ -343,13 +344,39 @@ $("forget").addEventListener("click", () => {
 function submit(input) {
   const text = input.value.trim();
   if (!text) return;
-  input.value = "";
+  dropDraft();
   if (input.id !== "chat-input") messages = []; // only a reply continues the chat
   if (input.id === "talk-input") talk = true;
   ask(text);
 }
-// The glasses' text composer reports a finished entry with "change".
+
+// While a box holds unsent text, Send sits beside it in place of its neighbours.
+const send = document.createElement("button");
+send.id = "send";
+send.className = "control";
+send.textContent = "Send";
+send.addEventListener("click", () => submit(send.previousElementSibling));
+let keyAt = 0; // when a real keyboard was last used
+
+function dropDraft() {
+  clearTimeout(send.timer);
+  send.parentElement?.classList.remove("draft");
+  send.remove();
+  for (const input of document.querySelectorAll("input")) input.value = "";
+}
+function showDraft(input) {
+  clearTimeout(send.timer);
+  if (!input.value.trim()) {
+    input.parentElement.classList.remove("draft");
+    return send.remove();
+  }
+  if (send.previousElementSibling !== input) input.after(send);
+  input.parentElement.classList.add("draft");
+  // The glasses put finished text in all at once, without key presses, so go straight to Send.
+  if (Date.now() - keyAt > 1000) send.timer = setTimeout(() => focus(send), 200);
+}
 for (const input of document.querySelectorAll("input")) {
+  input.addEventListener("input", () => showDraft(input));
   input.addEventListener("change", () => movingFocus || submit(input));
 }
 
@@ -402,8 +429,9 @@ $("chat-input").addEventListener("click", hush);
 // Neural Band and touchpad gestures arrive as arrow keys and Enter.
 document.addEventListener("keydown", (e) => {
   const input = document.activeElement?.matches("input") ? document.activeElement : null;
+  if (input && (e.key.length === 1 || ["Backspace", "Delete", "Unidentified"].includes(e.key))) keyAt = Date.now();
   const typing = Boolean(input?.value);
-  if (e.key === "Enter" && typing) {
+  if (e.key === "Enter" && typing && keyAt) {
     e.preventDefault();
     return submit(input);
   }
@@ -421,7 +449,7 @@ document.addEventListener("keydown", (e) => {
       page += vertical;
       drawPage();
     } else move(vertical);
-  } else if (sideways && !typing) {
+  } else if (sideways && !(typing && keyAt)) {
     e.preventDefault();
     move(sideways);
   }
