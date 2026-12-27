@@ -25,9 +25,14 @@
 </main>
 
 <main id="home" class="screen" hidden>
-  <div class="row two title">
+  <div class="title">
     <h1>Chatbot</h1>
-    <button id="open-settings" class="control">Settings</button>
+    <button id="open-settings" class="control" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5.5" stroke-width="4" />
+        <circle cx="12" cy="12" r="9" stroke-width="4" stroke-dasharray="3.4 3.669" />
+      </svg>
+    </button>
   </div>
   <div class="row one">
     <input id="home-input" class="control ask" type="text" autocomplete="off" placeholder="Ask anything" aria-label="Ask anything">

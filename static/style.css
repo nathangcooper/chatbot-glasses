@@ -1,5 +1,5 @@
 /* Black is see-through on the lens, so only text and controls are drawn. */
-:root { --text: #f4f6f8; --dim: #aeb8c2; --accent: #7cc4ff; --panel: #1b2229; }
+:root { --text: #f4f6f8; --dim: #aeb8c2; --accent: #d97757; --panel: #1b2229; }
 * { box-sizing: border-box; margin: 0; }
 html { background: #000; }
 body { width: 600px; height: 600px; overflow: hidden; background: #000; color: var(--text);
@@ -32,7 +32,9 @@ h1 { font-size: 34px; line-height: 44px; font-weight: 600; }
 #stage { height: 402px; flex: none; display: flex; justify-content: center; }
 #video, #photo { max-width: 100%; height: 100%; object-fit: contain; border-radius: 20px; }
 #camera-status { color: var(--dim); font-size: 22px; line-height: 30px; height: 30px; flex: none; }
-.title { align-items: center; }
+.title { display: flex; justify-content: space-between; align-items: center; }
+#open-settings { width: 88px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+#open-settings svg { width: 40px; height: 40px; fill: none; stroke: currentColor; }
 #pair { gap: 12px; }
 #pair-address { color: var(--accent); overflow-wrap: anywhere; }
 #pair-code { height: 88px; font-size: 72px; line-height: 88px; font-weight: 600; letter-spacing: 6px; }

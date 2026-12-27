@@ -1,5 +1,5 @@
 /* Setup and privacy pages, read on a phone. */
-:root { color-scheme: light dark; --accent: light-dark(#0b62b0, #7cc4ff); --line: light-dark(#c9d1d9, #3a444e); --bad: light-dark(#b3261e, #ffb4ab); }
+:root { color-scheme: light dark; --accent: light-dark(#a8492a, #d97757); --line: light-dark(#c9d1d9, #3a444e); --bad: light-dark(#b3261e, #ffb4ab); }
 * { box-sizing: border-box; }
 body { max-width: 36rem; margin: 0 auto; padding: 24px 20px 48px; font: 17px/1.55 system-ui, sans-serif;
   background: light-dark(#fff, #0e1216); color: light-dark(#14181c, #eef2f5); }
