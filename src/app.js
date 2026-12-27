@@ -56,10 +56,22 @@ function focus(el) {
   el.focus();
   movingFocus = false;
 }
-function move(step) {
+// Moves the highlight the way the tiles are laid out. dx or dy is 1 or -1, and the other is 0.
+function move(dx, dy) {
   const items = [...$(current()).querySelectorAll(".control")].filter((el) => el.offsetParent);
-  const next = items.indexOf(document.activeElement) + step;
-  focus(items[Math.max(0, Math.min(items.length - 1, next))]);
+  const at = items.indexOf(document.activeElement);
+  if (at < 0) return focus(items[0]);
+  const here = items[at].getBoundingClientRect();
+  const options = items
+    .map((el) => {
+      const r = el.getBoundingClientRect();
+      return { el, across: r.left - here.left, down: r.top - here.top };
+    })
+    .filter(({ across, down }) => (dy ? down * dy > 20 : Math.abs(down) <= 20 && across * dx > 0))
+    .sort((a, b) => Math.abs(a.down) - Math.abs(b.down) || Math.abs(a.across) - Math.abs(b.across));
+  // At the end of a row, sideways carries on to the next one, so sideways swipes alone reach every tile.
+  const next = options[0]?.el ?? (dx && items[at + dx]);
+  if (next) focus(next);
 }
 
 // Every other screen sits one step above home, so Back always goes home.
@@ -448,10 +460,10 @@ document.addEventListener("keydown", (e) => {
     if (current() === "chat") {
       page += vertical;
       drawPage();
-    } else move(vertical);
+    } else move(0, vertical);
   } else if (sideways && !(typing && keyAt)) {
     e.preventDefault();
-    move(sideways);
+    move(sideways, 0);
   }
 });
 
