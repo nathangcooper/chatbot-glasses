@@ -34,6 +34,8 @@ There are two parts:
 | `SITE` | `render.yaml` | The app's address, the only site allowed to use the setup service |
 | `CONTACT` | GitHub Actions variable | How to reach you, shown on the privacy page |
 
+The glasses ignore the page's own icon. They read `static/.well-known/meta-wearables-manifest.json`, which points to `static/glasses-icon.png`, a transparent shape that the glasses colour in.
+
 Give the app an address of its own rather than a page on another site: keys are stored on the glasses under that address, and anything else on it could read them.
 
 The models to choose from, and their instructions, are in `src/claude.js`.

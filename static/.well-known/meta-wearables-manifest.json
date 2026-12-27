@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "Chatbot",
+  "description": "Ask Claude questions on your glasses, with your own API key.",
+  "appearance": {
+    "theme_color": "#d97757",
+    "icon": { "src": "/glasses-icon.png", "type": "monochrome" },
+    "icon_background": {
+      "colors": ["#2b3a48", "#17222d", "#0e1a26", "#0a131c"],
+      "stops": [0, 0.33, 0.66, 1]
+    }
+  }
+}

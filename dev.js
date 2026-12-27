@@ -7,7 +7,7 @@ process.env.PAIR_URL ||= "http://localhost:8789";
 await import("./build.js");
 await import("./server.js");
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".json": "application/json" };
 http
   .createServer(async (req, res) => {
     const { pathname } = new URL(req.url, "http://localhost"); // also removes any ../
