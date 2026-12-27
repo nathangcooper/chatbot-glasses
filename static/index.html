@@ -27,22 +27,23 @@
 <main id="home" class="screen" hidden>
   <div class="title">
     <h1>Chatbot</h1>
-    <button id="open-settings" class="control" aria-label="Settings">
+    <button id="open-settings" class="control round" aria-label="Settings">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="5.5" stroke-width="4" />
         <circle cx="12" cy="12" r="9" stroke-width="4" stroke-dasharray="3.4 3.669" />
       </svg>
     </button>
   </div>
-  <div class="row one">
+  <div class="row one with-camera">
     <input id="home-input" class="control ask" type="text" autocomplete="off" placeholder="Ask anything" aria-label="Ask anything">
+    <button id="open-camera" class="control round" aria-label="What I see">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.5h6.8L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" stroke-width="2" stroke-linejoin="round" />
+        <circle cx="12" cy="13" r="3.5" stroke-width="2" />
+      </svg>
+    </button>
   </div>
   <button id="resume" class="control" hidden>Continue last chat</button>
-  <div class="row two">
-    <!-- A text field, because only a pinch on one opens the glasses' dictation. -->
-    <input id="talk-input" class="control" type="text" autocomplete="off" placeholder="Talk" aria-label="Talk">
-    <button id="open-camera" class="control">What I see</button>
-  </div>
   <div class="row two">
     <button class="control" data-ask="Tell me one surprising, well-established fact about {topic}.">Surprise me</button>
     <button class="control" data-ask="Ask me one general knowledge question about {topic}, then wait for my answer.">Quiz me</button>

@@ -15,7 +15,6 @@ let request = null;
 let searching = false; // Claude is looking something up
 let readable = ""; // the answer without its sources, for reading aloud
 let movingFocus = false;
-let talk = false; // read answers aloud in this chat
 let utterance = null; // what is being read aloud now
 let pairing = null; // the code being shown, while waiting for the phone
 let camera = null; // the live stream, only while the camera screen is open
@@ -47,7 +46,6 @@ const current = () => screens.find((s) => !$(s).hidden);
 function show(name, focusId) {
   for (const s of screens) $(s).hidden = s !== name;
   $("resume").hidden = messages.length === 0;
-  if (name === "home") talk = false;
   dropDraft();
   focus($(focusId ?? `${name}-input`));
 }
@@ -103,7 +101,7 @@ function drawPage() {
   page = Math.max(0, Math.min(page, pageCount() - 1));
   $("answer").style.transform = `translateY(${-page * PAGE}px)`;
   const n = pageCount();
-  const pages = n > 1 ? `Page ${page + 1} of ${n}, swipe up or down` : talk ? "Pinch Reply to talk" : "";
+  const pages = n > 1 ? `Page ${page + 1} of ${n}, swipe up or down` : "";
   $("status").textContent = request ? (searching ? "Searching the web…" : "Answering…") : pages;
 }
 function drawAnswer(text, { isError = false, sources = [] } = {}) {
@@ -242,7 +240,6 @@ async function ask(text) {
     const result = await askClaude({
       apiKey,
       messages: sent,
-      spoken: talk,
       signal: mine.signal,
       onText: (text) => {
         if (request !== mine) return;
@@ -267,14 +264,12 @@ async function ask(text) {
   if (problem || !answer.trim()) {
     problem ||= "Claude sent an empty answer. Ask again.";
     drawAnswer([answer, problem].filter(Boolean).join("\n\n"), { isError: true });
-    if (talk) speak(problem);
     return;
   }
   photo = null; // it stays with its question for follow-ups in this chat
   messages = [...sent, { role: "assistant", text: answer, sources }];
   save();
   drawAnswer(answer, { sources });
-  if (talk) speak(answer);
 }
 
 // --- Connecting a key from the phone
@@ -358,7 +353,6 @@ function submit(input) {
   if (!text) return;
   dropDraft();
   if (input.id !== "chat-input") messages = []; // only a reply continues the chat
-  if (input.id === "talk-input") talk = true;
   ask(text);
 }
 

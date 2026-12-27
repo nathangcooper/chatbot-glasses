@@ -1,6 +1,6 @@
 # Chatbot
 
-A web app for Meta Ray-Ban Display glasses. Ask, talk, or take a photo and ask about it. Claude answers, and each person uses their own Claude API key.
+A web app for Meta Ray-Ban Display glasses. Ask a question, or take a photo and ask about it. Claude answers, and each person uses their own Claude API key.
 
 Chatbot is independent. It isn't made or endorsed by Anthropic or Meta.
 

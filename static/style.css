@@ -22,9 +22,11 @@ h1 { font-size: 34px; line-height: 44px; font-weight: 600; }
 #status { height: 30px; flex: none; }
 .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 .row .control { padding: 0 12px; text-align: center; font-size: 24px; }
-#talk-input::placeholder { color: var(--text); }
 .row.two { grid-template-columns: 1fr 1fr; }
 .row.one { grid-template-columns: 1fr; }
+.row.with-camera { grid-template-columns: 1fr 88px; }
+.control.round { width: 88px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+.round svg { width: 40px; height: 40px; fill: none; stroke: currentColor; }
 .row.one input { padding: 0 24px; text-align: left; font-size: 26px; }
 .row.draft { grid-template-columns: 1fr 140px; }
 .row.draft .control:not(input:has(+ #send), #send) { display: none; }
@@ -33,8 +35,6 @@ h1 { font-size: 34px; line-height: 44px; font-weight: 600; }
 #video, #photo { max-width: 100%; height: 100%; object-fit: contain; border-radius: 20px; }
 #camera-status { color: var(--dim); font-size: 22px; line-height: 30px; height: 30px; flex: none; }
 .title { display: flex; justify-content: space-between; align-items: center; }
-#open-settings { width: 88px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
-#open-settings svg { width: 40px; height: 40px; fill: none; stroke: currentColor; }
 #pair { gap: 12px; }
 #pair-address { color: var(--accent); overflow-wrap: anywhere; }
 #pair-code { height: 88px; font-size: 72px; line-height: 88px; font-weight: 600; letter-spacing: 6px; }

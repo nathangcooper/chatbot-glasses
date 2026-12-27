@@ -12,9 +12,6 @@ An attached photo shows what the wearer is looking at. If the answer isn't clear
 Without a photo you cannot see anything. Say so briefly when it matters.
 Use look_up when the answer may have changed since your training, such as fixtures, scores, news, weather, prices or opening times, or when they ask you to check. Otherwise answer straight away.
 Answer from what look_up finds, and say so if it didn't settle the question. Leave out web addresses; the app shows the sources.`;
-const SPOKEN = `This is a spoken conversation: your reply is read aloud to the wearer.
-Talk the way a person would, in one or two short sentences. Avoid lists, symbols and abbreviations that sound odd aloud.
-Ask a question back only when you need the answer.`;
 
 // "Dangerous" is for sites that would expose their own key. Here each person uses
 // theirs, on their own device, so nothing has to pass through this app's server.
@@ -89,12 +86,12 @@ ${now()}`,
 
 // Calls onText with each piece of the answer. Calls onSearch when Claude stops to
 // look something up: anything said before that isn't part of the answer.
-export async function askClaude({ apiKey, messages, spoken, signal, onText, onSearch }) {
+export async function askClaude({ apiKey, messages, signal, onText, onSearch }) {
   const client = connect(apiKey);
   const history = messages.map(toClaude);
   const sources = new Set();
   // Claude rejects its own earlier thinking if this changes between rounds, so read the clock once.
-  const system = [INSTRUCTIONS, spoken && SPOKEN, now()].filter(Boolean).join("\n\n");
+  const system = `${INSTRUCTIONS}\n\n${now()}`;
   for (let round = 0; ; round++) {
     const stream = client.messages.stream(
       {
