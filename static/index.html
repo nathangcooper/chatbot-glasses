@@ -66,8 +66,14 @@
   <h1>Settings</h1>
   <p id="key-note"></p>
   <button id="settings-back" class="control">Back</button>
-  <button id="change-key" class="control">Use a different key</button>
-  <button id="forget" class="control">Remove key and chats</button>
+  <button id="model" class="control" aria-live="polite">
+    <span id="model-name"></span>
+    <span id="model-note" class="small"></span>
+  </button>
+  <div class="row two">
+    <button id="change-key" class="control">Use a different key</button>
+    <button id="forget" class="control">Remove key and chats</button>
+  </div>
   <p class="small">Answers come from Claude and can be wrong. Not made by Anthropic or Meta.</p>
 </main>
 

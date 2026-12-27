@@ -1,6 +1,11 @@
 import Anthropic from "@anthropic-ai/sdk";
 
-const MODEL = "claude-sonnet-5-6";
+// The choices in Settings, in the order a pinch goes through them.
+export const MODELS = [
+  { id: "claude-sonnet-5-6", name: "Sonnet", note: "Balanced, and the usual choice" },
+  { id: "claude-opus-5-6", name: "Opus", note: "Smartest, at about twice the cost" },
+  { id: "claude-haiku-5-5", name: "Haiku", note: "Cheapest, but more mistakes" },
+];
 // Searching reads thousands of words of results, so a cheaper model does that part.
 const SEARCH_MODEL = "claude-haiku-5-5";
 
@@ -86,7 +91,7 @@ ${now()}`,
 
 // Calls onText with each piece of the answer. Calls onSearch when Claude stops to
 // look something up: anything said before that isn't part of the answer.
-export async function askClaude({ apiKey, messages, signal, onText, onSearch }) {
+export async function askClaude({ apiKey, model, messages, signal, onText, onSearch }) {
   const client = connect(apiKey);
   const history = messages.map(toClaude);
   const sources = new Set();
@@ -95,7 +100,7 @@ export async function askClaude({ apiKey, messages, signal, onText, onSearch }) 
   for (let round = 0; ; round++) {
     const stream = client.messages.stream(
       {
-        model: MODEL,
+        model,
         max_tokens: 4000,
         system,
         thinking: { type: "adaptive" },

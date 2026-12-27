@@ -36,4 +36,4 @@ There are two parts:
 
 Give the app an address of its own rather than a page on another site: keys are stored on the glasses under that address, and anything else on it could read them.
 
-The model and its instructions are in `src/claude.js`.
+The models to choose from, and their instructions, are in `src/claude.js`.

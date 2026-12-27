@@ -1,4 +1,4 @@
-import { askClaude, explain } from "./claude.js";
+import { askClaude, explain, MODELS } from "./claude.js";
 import { exportPublic, makeKeys, open } from "./pairing.js";
 
 const $ = (id) => document.getElementById(id);
@@ -8,6 +8,7 @@ const STORE = "chatbot-v1";
 
 const saved = load();
 let apiKey = saved.apiKey; // the wearer's own, sent only to Claude
+let model = saved.model;
 let messages = saved.messages;
 let usedTopics = saved.usedTopics;
 let page = 0;
@@ -27,6 +28,7 @@ function load() {
   } catch {}
   return {
     apiKey: typeof s.apiKey === "string" ? s.apiKey : "",
+    model: MODELS.find((m) => m.id === s.model) ?? MODELS[0], // a retired model falls back to the first
     messages: Array.isArray(s.messages) ? s.messages : [],
     usedTopics: Array.isArray(s.usedTopics) ? s.usedTopics : [],
   };
@@ -34,7 +36,7 @@ function load() {
 function save() {
   const kept = messages.slice(-KEEP).map(({ image, ...m }) => m); // photos are never stored
   try {
-    localStorage.setItem(STORE, JSON.stringify({ apiKey, usedTopics, messages: kept }));
+    localStorage.setItem(STORE, JSON.stringify({ apiKey, model: model.id, usedTopics, messages: kept }));
   } catch {} // Without storage it still works, until the app is closed.
 }
 
@@ -239,6 +241,7 @@ async function ask(text) {
   try {
     const result = await askClaude({
       apiKey,
+      model: model.id,
       messages: sent,
       signal: mine.signal,
       onText: (text) => {
@@ -329,7 +332,17 @@ async function waitForKey(mine, keys, code, token) {
 
 $("pair-address").textContent = `${location.host}/setup`;
 $("new-code").addEventListener("click", startPairing);
+function drawModel() {
+  $("model-name").textContent = `Model: ${model.name}`;
+  $("model-note").textContent = model.note;
+}
+$("model").addEventListener("click", () => {
+  model = MODELS[(MODELS.indexOf(model) + 1) % MODELS.length];
+  save();
+  drawModel();
+});
 $("open-settings").addEventListener("click", () => {
+  drawModel();
   $("key-note").textContent = `Using the API key ending in ${apiKey.slice(-4)}.`;
   step("settings");
   show("settings", "settings-back");
@@ -338,6 +351,7 @@ $("settings-back").addEventListener("click", goHome);
 $("change-key").addEventListener("click", startPairing);
 $("forget").addEventListener("click", () => {
   apiKey = "";
+  model = MODELS[0];
   messages = [];
   usedTopics = [];
   try {
